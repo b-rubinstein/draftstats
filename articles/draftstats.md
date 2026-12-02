@@ -36,7 +36,7 @@ head(nba_draft)
 #> 6  6.4 0.9
 dim(nba_draft)
 #> [1] 1922    9
-sum(is.na(nba_draft$pts)) # number of players who have no points recorded (i.e., drafted players who never played)
+sum(is.na(nba_draft$gp)) # number of players who have no points recorded (i.e., drafted players who never played)
 #> [1] 253
 
 nba_draft[nba_draft$player_name %in% c("Greg Oden", "Kevin Durant"), ]
@@ -188,12 +188,12 @@ rebounds per game to players picked within three spots of them.
 ``` r
 
 
-player_picks_comps(nba_draft, "Greg Oden", "pts", 3)
-#>      Player Range Measure Player_stat     Avg Median  Diff_Avg Diff_Median
-#> 1 Greg Oden   1-4     pts           8 14.7197  14.65 -6.719697       -6.65
-player_picks_comps(nba_draft, "Greg Oden", "reb", 3)
+player_picks_comps(nba_draft, "Greg Oden", "pts", 4)
 #>      Player Range Measure Player_stat      Avg Median Diff_Avg Diff_Median
-#> 1 Greg Oden   1-4     reb         6.2 5.880303   5.55 0.319697        0.65
+#> 1 Greg Oden   1-5     pts           8 14.27697   14.2 -6.27697        -6.2
+player_picks_comps(nba_draft, "Greg Oden", "reb", 4)
+#>      Player Range Measure Player_stat      Avg Median  Diff_Avg Diff_Median
+#> 1 Greg Oden   1-5     reb         6.2 5.637576    5.1 0.5624242         1.1
 
 player_picks_comps(nba_draft, "Kevin Durant", "pts", 3)
 #>         Player Range Measure Player_stat      Avg Median Diff_Avg Diff_Median
