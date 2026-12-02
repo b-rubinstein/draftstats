@@ -29,7 +29,7 @@ This example will follow the 2007 NBA draft where Greg Oden was the first pick a
 ```{r exploration}
 head(nba_draft)
 dim(nba_draft)
-sum(is.na(nba_draft$pts)) # number of players who have no points recorded (i.e., drafted players who never played)
+sum(is.na(nba_draft$gp)) # number of players who have no points recorded (i.e., drafted players who never played)
 
 nba_draft[nba_draft$player_name %in% c("Greg Oden", "Kevin Durant"), ]
 ```
@@ -65,8 +65,8 @@ Picks 1-5 had 3.9 more points and 1.3 more rebounds on average than picks 6-10.
 
 ```{r comparison}
 
-player_picks_comps(nba_draft, "Greg Oden", "pts", 3)
-player_picks_comps(nba_draft, "Greg Oden", "reb", 3)
+player_picks_comps(nba_draft, "Greg Oden", "pts", 4)
+player_picks_comps(nba_draft, "Greg Oden", "reb", 4)
 
 player_picks_comps(nba_draft, "Kevin Durant", "pts", 3)
 player_picks_comps(nba_draft, "Kevin Durant", "reb", 3)
