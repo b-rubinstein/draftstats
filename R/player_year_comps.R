@@ -50,10 +50,6 @@ player_year_comps <- function(data, player_name, season1, season2, measure) {
 
   draft_number <- unique(player_df$draft_number)
 
-  if(any(is.na(draft_number))){
-    stop("player was not drafted")
-  }
-
   draft_year <- unique(player_df$draft_year)
 
   if(length(draft_year) >1 || length(draft_number)>1){

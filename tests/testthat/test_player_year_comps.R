@@ -16,12 +16,6 @@ test_that("error for player not in data", {
   expect_error(player_year_comps(data, "player1", "2000-01", "2001-02", "pts"))
 })
 
-test_that("error for undrafted player", {
-  data <- data.frame(player_name = c("player", "player"), season = c("2000-01", "2001-02"), pts = c(10, 15),
-                     draft_year = c(1999, 1999), draft_number=c(NA,NA))
-  expect_error(player_year_comps(data, "player", "2000-01", "2001-02", "pts"))
-})
-
 test_that("error when players share a name", {
   data <- data.frame(player_name = c("player", "player"), season = c("2000-01", "2001-02"), pts = c(10, 15),
                      draft_year = c(1996, 1999), draft_number=c(5,5))
